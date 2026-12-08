@@ -55,3 +55,6 @@ app/build/
 app/*.app
 dist/
 *.zip
+
+# --- owner working screenshots (old name, home path) ---
+app/shots/
