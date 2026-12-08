@@ -30,6 +30,7 @@ You write maths with a pen or trackpad. OpenDerive groups the ink into lines of 
 
 ## Install
 ```sh
+brew trust henriqueprodr/tap   # once: Homebrew asks you to trust third-party taps
 brew install --cask henriqueprodr/tap/openderive
 ```
 Or download the latest `.zip` from [Releases](https://github.com/Henriqueprodr/OpenDerive/releases/latest) and drag **OpenDerive.app** to Applications.
