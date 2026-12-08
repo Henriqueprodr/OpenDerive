@@ -273,6 +273,11 @@ impl App {
             }
         }
         if app.screenshot.is_some() {
+            if let Some(title) = crate::model::env_var("SHOT_PAGE") {
+                if let Some(k) = app.lib.all_pages().into_iter().find(|k| app.lib.page(*k).map(|p| p.title == title).unwrap_or(false)) {
+                    app.open_page(k);
+                }
+            }
             match crate::model::env_var("SHOT_VIEW").unwrap_or_default().as_str() {
                 "editor" => { let k = app.cur; app.open_page(k); }
                 "library" => app.view = crate::shell::View::Library,

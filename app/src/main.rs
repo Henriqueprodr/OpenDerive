@@ -1,6 +1,8 @@
 //! OpenDerive: handwritten notes with an offline maths tutor, graphs, search, linked pages,
 //! practice exams, PDF/OneNote/Goodnotes import and LaTeX/PDF/PNG/SVG export.
 //! Run with `--screenshot <file.png>` to draw ~120 frames, save a picture and quit.
+//! `OPENDERIVE_WINDOW_SIZE=1440x900` sets the window size; in screenshot mode
+//! `OPENDERIVE_SHOT_PAGE=<title>` opens that page and `OPENDERIVE_SHOT_VIEW` picks a view.
 
 mod ai;
 mod app;
@@ -54,8 +56,12 @@ fn main() -> eframe::Result<()> {
         selftest_run();
         return Ok(());
     }
+    let size = model::env_var("WINDOW_SIZE")
+        .and_then(|s| s.split_once('x').and_then(|(w, h)| Some([w.trim().parse::<f32>().ok()?, h.trim().parse::<f32>().ok()?])))
+        .filter(|[w, h]| *w >= 900.0 && *h >= 600.0)
+        .unwrap_or([1280.0, 860.0]);
     let options = eframe::NativeOptions {
-        viewport: eframe::egui::ViewportBuilder::default().with_inner_size([1280.0, 860.0]).with_min_inner_size([900.0, 600.0]).with_title("OpenDerive").with_app_id("OpenDerive").with_icon(std::sync::Arc::new(icon::icon_data(256))).with_fullsize_content_view(true).with_title_shown(false).with_titlebar_shown(false),
+        viewport: eframe::egui::ViewportBuilder::default().with_inner_size(size).with_min_inner_size([900.0, 600.0]).with_title("OpenDerive").with_app_id("OpenDerive").with_icon(std::sync::Arc::new(icon::icon_data(256))).with_fullsize_content_view(true).with_title_shown(false).with_titlebar_shown(false),
         ..Default::default()
     };
     eframe::run_native("OpenDerive", options, Box::new(move |cc| {
