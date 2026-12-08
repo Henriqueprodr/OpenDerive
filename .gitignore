@@ -1,0 +1,57 @@
+# --- open-source-prep: private working state ---
+.oss/
+seeds.local/
+config.local.*
+*.local.xcconfig
+.env
+.env.*
+!.env.example
+.private/
+
+# --- reverse-engineering session residue ---
+agent-session.jsonl
+build-activity.log
+craft.json
+feed.json
+usage.json
+questions.json
+investigation.cany/
+/inbox/
+/pinned/
+/checks/
+/capture/
+/reference/
+/attachments/
+MECHANICS.md
+mechanics.json
+*ghidra*/
+*.gpr
+*.rep/
+
+# --- agent / editor notes ---
+CLAUDE.md
+AGENTS.md
+.claude/
+.codex/
+.cursor/
+
+# --- backups & personal artefacts ---
+backup-*/
+*-backup-*/
+*.bak
+Screenshot *.png
+Screen Recording *.mov
+*.raw.plist
+*client_secret*.json
+*.p12
+*.mobileprovision
+
+# --- macOS ---
+.DS_Store
+
+# --- rust / build output ---
+target/
+app/build/
+app/*.app
+dist/
+*.zip
