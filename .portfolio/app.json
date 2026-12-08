@@ -1,0 +1,41 @@
+{
+  "slug": "openderive",
+  "name": "OpenDerive",
+  "monogram": "Od",
+  "repo": { "owner": "Henriqueprodr", "name": "OpenDerive" },
+  "category": "STEM · Notes",
+  "tone": "ice",
+  "tagline": "Handwritten maths notes that check your working as you write.",
+  "description": "OpenDerive reads your handwritten maths one line at a time and checks each step against the line before. When a step goes wrong it underlines it and gives you a hint, not the answer. It also has graphs, curve fitting, search across your notes, practice exams, and import from PDF, OneNote and Goodnotes, and it all works offline on your Mac.",
+  "valueProp": "Write maths by hand and see exactly which step went wrong, with a hint instead of the answer.",
+  "arch": "Universal",
+  "minMacOS": "macOS 11+",
+  "license": "MIT",
+  "distribution": "GitHub Releases · Homebrew",
+  "notarized": false,
+  "homebrew": "brew install --cask henriqueprodr/tap/openderive",
+  "capabilities": [
+    { "title": "Checks every line", "body": "Each line of algebra or calculus is checked against the one before it, so you see where a mistake first shows up." },
+    { "title": "Hints, not answers", "body": "A wrong step gets an underline and a hint about what to look at again. The solving stays yours." },
+    { "title": "Works offline", "body": "A built-in handwriting reader and algebra engine run on your Mac. Connect Claude Code, Codex or an API key for sharper reading if you want." },
+    { "title": "Graphs and curve fitting", "body": "Plot curves, polar and parametric plots, inequalities and 3D surfaces, and fit the best curve to a table of data." },
+    { "title": "Search and practice", "body": "Search every note by words or meaning, map related pages, and generate practice exams with worked solutions." },
+    { "title": "Import and export", "body": "Write on PDFs, bring in OneNote and Goodnotes notebooks as real ink, and export to LaTeX, PDF, SVG or PNG." }
+  ],
+  "underTheHood": {
+    "summary": "A native Rust app built with egui. Every engine runs locally, and an AI model is an optional extra.",
+    "points": [
+      "Rust with egui/eframe, a single binary with no web view",
+      "A small computer-algebra engine that checks each step for equivalence",
+      "A $P point-cloud handwriting recogniser that you can teach",
+      "BM25 plus hashed embeddings for offline hybrid search",
+      "Optional Claude Code / Codex CLI or Anthropic API for vision reading and explanations",
+      "Notes in one JSON file, saved atomically"
+    ]
+  },
+  "fallback": {
+    "version": "0.1.0",
+    "stars": 0,
+    "releaseNotes": "## 0.1.0\n\nFirst public release.\n\n- Step-by-step checking of handwritten algebra and calculus, with hints and a mistake log\n- Offline handwriting reader; optional Claude Code, Codex or API-key connection\n- Graphs, curve fitting, hybrid search, practice exams\n- Import PDF, OneNote and Goodnotes; export LaTeX, PDF, SVG and PNG"
+  }
+}

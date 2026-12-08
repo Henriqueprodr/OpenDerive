@@ -1,0 +1,42 @@
+{
+  "slug": "openderive",
+  "app": {
+    "name": "OpenDerive",
+    "processName": "OpenDerive",
+    "bundlePath": "app/OpenDerive.app",
+    "build": "sh app/bundle.sh",
+    "launch": "OPENDERIVE_DATA_DIR={demoDir} {bundlePath}/Contents/MacOS/OpenDerive &",
+    "quit": "pkill -f 'OpenDerive.app/Contents/MacOS/OpenDerive$'",
+    "demoData": "demo/",
+    "nativeScreenshot": "OPENDERIVE_SHOT_VIEW={view} app/OpenDerive.app/Contents/MacOS/OpenDerive --screenshot {out}",
+    "theme": "dark",
+    "windowSize": [1440, 900],
+    "cropTop": 0,
+    "needs": ["Accessibility for the terminal (drive) for pen strokes", "claude CLI signed in only if showing AI reading"]
+  },
+  "stills": [
+    { "id": "hero", "title": "Handwritten maths, checked line by line", "surface": "window", "setup": [ { "type": "wait", "ms": 1200 } ] },
+    { "id": "editor", "title": "A wrong step gets a hint, not the answer", "surface": "window", "setup": [ { "type": "click", "x": 0.83, "y": 0.42 }, { "type": "wait", "ms": 1500 } ] },
+    { "id": "graph", "title": "Graphs and curve fitting", "surface": "window", "setup": [ { "type": "click", "x": 0.65, "y": 0.42 }, { "type": "wait", "ms": 1200 } ] },
+    { "id": "library", "title": "Notebooks, sections and pages", "surface": "window", "setup": [ { "type": "click", "x": 0.07, "y": 0.31 }, { "type": "wait", "ms": 800 } ] },
+    { "id": "settings", "title": "Bring your own AI, or none at all", "surface": "window", "setup": [ { "type": "click", "x": 0.07, "y": 0.88 }, { "type": "wait", "ms": 800 } ] }
+  ],
+  "video": {
+    "durationSec": 18,
+    "surface": "window",
+    "cursor": true,
+    "beats": [
+      { "at": 0.0, "action": { "type": "wait", "ms": 1500 }, "caption": "Your maths notebooks" },
+      { "at": 2.0, "action": { "type": "click", "x": 0.83, "y": 0.42 }, "caption": "Write each step by hand" },
+      { "at": 5.0, "action": { "type": "wait", "ms": 3000 }, "caption": "OpenDerive checks every line", "zoom": { "x": 0.55, "y": 0.5, "scale": 1.4, "holdSec": 2.5 } },
+      { "at": 10.0, "action": { "type": "click", "x": 0.65, "y": 0.42 }, "caption": "Graphs and curve fitting" },
+      { "at": 14.0, "action": { "type": "keys", "value": "cmd+f" }, "caption": "Search everything, offline" }
+    ]
+  },
+  "trailer": {
+    "title": "OpenDerive",
+    "tagline": "Handwritten maths notes that check your working as you write.",
+    "outro": "github.com/Henriqueprodr/OpenDerive"
+  },
+  "privacyCheck": ["henrique", "hp6365", "/Users/", "Geist", "Derive study"]
+}
