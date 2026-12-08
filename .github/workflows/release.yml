@@ -1,0 +1,39 @@
+name: Release
+on:
+  push: { tags: ["v*"] }
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-latest
+    env:
+      APP_NAME: OpenDerive
+      APP_PATH: app/OpenDerive.app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with: { targets: "aarch64-apple-darwin,x86_64-apple-darwin" }
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: app }
+      - name: Check the tag matches Cargo.toml
+        run: |
+          V=$(sed -n 's/^version *= *"\(.*\)"/\1/p' app/Cargo.toml | head -n 1)
+          [ "v$V" = "$GITHUB_REF_NAME" ] || { echo "tag $GITHUB_REF_NAME != Cargo.toml version $V"; exit 1; }
+      - name: Test
+        run: cargo test --locked
+        working-directory: app
+      - name: Build universal app (ad-hoc signed)
+        run: CODESIGN_IDENTITY=- sh app/bundle.sh --universal
+      - name: Zip
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          ditto -c -k --sequesterRsrc --keepParent "$APP_PATH" "${APP_NAME}-${VERSION}.zip"
+          shasum -a 256 "${APP_NAME}-${VERSION}.zip" | tee SHA256SUMS.txt
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ${{ env.APP_NAME }}-*.zip
+            SHA256SUMS.txt
+          generate_release_notes: true
