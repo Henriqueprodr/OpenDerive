@@ -5,32 +5,304 @@
     "processName": "OpenDerive",
     "bundlePath": "app/OpenDerive.app",
     "build": "sh app/bundle.sh",
-    "launch": "OPENDERIVE_DATA_DIR={demoDir} {bundlePath}/Contents/MacOS/OpenDerive &",
+    "launch": "OPENDERIVE_DATA_DIR={demoDir} OPENDERIVE_WINDOW_SIZE=1440x900 {bundlePath}/Contents/MacOS/OpenDerive &",
     "quit": "pkill -f 'OpenDerive.app/Contents/MacOS/OpenDerive$'",
     "demoData": "demo/",
-    "nativeScreenshot": "OPENDERIVE_SHOT_VIEW={view} app/OpenDerive.app/Contents/MacOS/OpenDerive --screenshot {out}",
+    "nativeScreenshot": "OPENDERIVE_WINDOW_SIZE=1440x900 OPENDERIVE_SHOT_PAGE={page} OPENDERIVE_SHOT_VIEW={view} app/OpenDerive.app/Contents/MacOS/OpenDerive --screenshot {out}",
     "theme": "dark",
-    "windowSize": [1440, 900],
+    "windowSize": [
+      1440,
+      900
+    ],
     "cropTop": 0,
-    "needs": ["Accessibility for the terminal (drive) for pen strokes", "claude CLI signed in only if showing AI reading"]
+    "needs": [
+      "Accessibility for the terminal (drive) for pen strokes",
+      "No AI connection: the demo library uses the built-in reader"
+    ]
   },
   "stills": [
-    { "id": "hero", "title": "Handwritten maths, checked line by line", "surface": "window", "setup": [ { "type": "wait", "ms": 1200 } ] },
-    { "id": "editor", "title": "A wrong step gets a hint, not the answer", "surface": "window", "setup": [ { "type": "click", "x": 0.83, "y": 0.42 }, { "type": "wait", "ms": 1500 } ] },
-    { "id": "graph", "title": "Graphs and curve fitting", "surface": "window", "setup": [ { "type": "click", "x": 0.65, "y": 0.42 }, { "type": "wait", "ms": 1200 } ] },
-    { "id": "library", "title": "Notebooks, sections and pages", "surface": "window", "setup": [ { "type": "click", "x": 0.07, "y": 0.31 }, { "type": "wait", "ms": 800 } ] },
-    { "id": "settings", "title": "Bring your own AI, or none at all", "surface": "window", "setup": [ { "type": "click", "x": 0.07, "y": 0.88 }, { "type": "wait", "ms": 800 } ] }
+    {
+      "id": "hero",
+      "title": "Handwritten maths, checked line by line",
+      "surface": "window",
+      "native": {
+        "page": "Rectangle perimeter"
+      }
+    },
+    {
+      "id": "hint",
+      "title": "A wrong step gets a hint, not the answer",
+      "surface": "window",
+      "setup": [
+        {
+          "type": "wait",
+          "ms": 0,
+          "note": "live: write demo/strokes/wrong-*.json, then click the × at (0.4708, 0.7144)"
+        }
+      ]
+    },
+    {
+      "id": "graphs",
+      "title": "Graphs next to your working",
+      "surface": "window",
+      "native": {
+        "page": "Derivatives"
+      }
+    },
+    {
+      "id": "map",
+      "title": "A map of related pages",
+      "surface": "window",
+      "native": {
+        "view": "graph"
+      }
+    },
+    {
+      "id": "tutor",
+      "title": "Choose what the tutor draws",
+      "surface": "window",
+      "native": {
+        "view": "settings-tutor"
+      }
+    },
+    {
+      "id": "connections",
+      "title": "Bring your own AI, or none at all",
+      "surface": "window",
+      "native": {
+        "view": "settings-connections"
+      }
+    }
   ],
   "video": {
-    "durationSec": 18,
+    "durationSec": 25.5,
     "surface": "window",
     "cursor": true,
     "beats": [
-      { "at": 0.0, "action": { "type": "wait", "ms": 1500 }, "caption": "Your maths notebooks" },
-      { "at": 2.0, "action": { "type": "click", "x": 0.83, "y": 0.42 }, "caption": "Write each step by hand" },
-      { "at": 5.0, "action": { "type": "wait", "ms": 3000 }, "caption": "OpenDerive checks every line", "zoom": { "x": 0.55, "y": 0.5, "scale": 1.4, "holdSec": 2.5 } },
-      { "at": 10.0, "action": { "type": "click", "x": 0.65, "y": 0.42 }, "caption": "Graphs and curve fitting" },
-      { "at": 14.0, "action": { "type": "keys", "value": "cmd+f" }, "caption": "Search everything, offline" }
+      {
+        "at": 0.0,
+        "action": {
+          "type": "wait",
+          "ms": 1000
+        },
+        "caption": "Write each step by hand"
+      },
+      {
+        "at": 1.0,
+        "action": {
+          "type": "move",
+          "x": 0.32182,
+          "y": 0.75427,
+          "ms": 700
+        },
+        "caption": null
+      },
+      {
+        "at": 1.9,
+        "action": {
+          "type": "drag",
+          "path": "demo/strokes/wrong-01.json",
+          "msPerPt": 3
+        },
+        "caption": null
+      },
+      {
+        "at": 1.91,
+        "action": {
+          "type": "drag",
+          "path": "demo/strokes/wrong-02.json",
+          "msPerPt": 3
+        },
+        "caption": null
+      },
+      {
+        "at": 1.92,
+        "action": {
+          "type": "drag",
+          "path": "demo/strokes/wrong-03.json",
+          "msPerPt": 3
+        },
+        "caption": null
+      },
+      {
+        "at": 1.93,
+        "action": {
+          "type": "drag",
+          "path": "demo/strokes/wrong-04.json",
+          "msPerPt": 3
+        },
+        "caption": null
+      },
+      {
+        "at": 1.94,
+        "action": {
+          "type": "drag",
+          "path": "demo/strokes/wrong-05.json",
+          "msPerPt": 3
+        },
+        "caption": null
+      },
+      {
+        "at": 1.95,
+        "action": {
+          "type": "drag",
+          "path": "demo/strokes/wrong-06.json",
+          "msPerPt": 3
+        },
+        "caption": null
+      },
+      {
+        "at": 1.96,
+        "action": {
+          "type": "drag",
+          "path": "demo/strokes/wrong-07.json",
+          "msPerPt": 3
+        },
+        "caption": null
+      },
+      {
+        "at": 1.97,
+        "action": {
+          "type": "drag",
+          "path": "demo/strokes/wrong-08.json",
+          "msPerPt": 3
+        },
+        "caption": null
+      },
+      {
+        "at": 1.98,
+        "action": {
+          "type": "drag",
+          "path": "demo/strokes/wrong-09.json",
+          "msPerPt": 3
+        },
+        "caption": null
+      },
+      {
+        "at": 1.99,
+        "action": {
+          "type": "drag",
+          "path": "demo/strokes/wrong-10.json",
+          "msPerPt": 3
+        },
+        "caption": null
+      },
+      {
+        "at": 10.6,
+        "action": {
+          "type": "wait"
+        },
+        "caption": "Each line is checked against the last",
+        "zoom": {
+          "x": 0.42,
+          "y": 0.72,
+          "scale": 1.35,
+          "holdSec": 2.2
+        }
+      },
+      {
+        "at": 13.2,
+        "action": {
+          "type": "click",
+          "x": 0.4708,
+          "y": 0.7144,
+          "ms": 500
+        },
+        "caption": "A hint, not the answer"
+      },
+      {
+        "at": 16.2,
+        "action": {
+          "type": "click",
+          "x": 0.6366,
+          "y": 0.8178,
+          "ms": 450
+        },
+        "caption": null
+      },
+      {
+        "at": 16.9,
+        "action": {
+          "type": "move",
+          "x": 0.32275,
+          "y": 0.83265,
+          "ms": 500
+        },
+        "caption": "Fix it, and it's ticked"
+      },
+      {
+        "at": 17.5,
+        "action": {
+          "type": "drag",
+          "path": "demo/strokes/fix-01.json",
+          "msPerPt": 3
+        },
+        "caption": null
+      },
+      {
+        "at": 17.51,
+        "action": {
+          "type": "drag",
+          "path": "demo/strokes/fix-02.json",
+          "msPerPt": 3
+        },
+        "caption": null
+      },
+      {
+        "at": 17.52,
+        "action": {
+          "type": "drag",
+          "path": "demo/strokes/fix-03.json",
+          "msPerPt": 3
+        },
+        "caption": null
+      },
+      {
+        "at": 17.53,
+        "action": {
+          "type": "drag",
+          "path": "demo/strokes/fix-04.json",
+          "msPerPt": 3
+        },
+        "caption": null
+      },
+      {
+        "at": 17.54,
+        "action": {
+          "type": "drag",
+          "path": "demo/strokes/fix-05.json",
+          "msPerPt": 3
+        },
+        "caption": null
+      },
+      {
+        "at": 17.55,
+        "action": {
+          "type": "drag",
+          "path": "demo/strokes/fix-06.json",
+          "msPerPt": 3
+        },
+        "caption": null
+      },
+      {
+        "at": 17.56,
+        "action": {
+          "type": "drag",
+          "path": "demo/strokes/fix-07.json",
+          "msPerPt": 3
+        },
+        "caption": null
+      },
+      {
+        "at": 23.6,
+        "action": {
+          "type": "move",
+          "x": 0.78,
+          "y": 0.86,
+          "ms": 700
+        },
+        "caption": null
+      }
     ]
   },
   "trailer": {
@@ -38,5 +310,11 @@
     "tagline": "Handwritten maths notes that check your working as you write.",
     "outro": "github.com/Henriqueprodr/OpenDerive"
   },
-  "privacyCheck": ["henrique", "hp6365", "/Users/", "Geist", "Derive study"]
+  "privacyCheck": [
+    "henrique",
+    "hp6365",
+    "/Users/",
+    "Geist",
+    "Derive study"
+  ]
 }
