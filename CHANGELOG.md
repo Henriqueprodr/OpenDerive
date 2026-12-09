@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## 0.1.1
+- New app icon: Graduate on OpenDerive's green.
+
 ## 0.1.0
 First public release.
 - Handwritten notes with step-by-step checking of algebra and calculus, hints and a mistake log.

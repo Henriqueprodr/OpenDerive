@@ -1,6 +1,6 @@
 [package]
 name = "openderive"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "Handwritten maths notes for macOS with a tutor that checks each line of working"
 license = "MIT"
