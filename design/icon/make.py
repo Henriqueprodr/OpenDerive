@@ -150,6 +150,25 @@ def _():
     return tile("url(#bg)", defs, body)
 
 
+@variant("graduate-green", "Graduate (green)", "Character", "green",
+         "Graduate retinted for OpenDerive's own accent: the same blob and mortarboard on a #4A5D4E field.")
+def _():
+    defs = (lin("bg", [(0, "#5E7463", None), (1, "#3B4B3F", None)]) + lin("fw", [(0, "#FFFFFF", None), (1, "#EEF4EF", None)])
+            + lin("cap", [(0, "#27322B", None), (1, "#0F1612", None)]) + frost("f", "#2C4433") + gloss("g", "#B7CCBB", "#1A261E"))
+    body = '''<ellipse cx="500" cy="930" rx="350" ry="330" fill="url(#fw)" filter="url(#f)"/>
+<g filter="url(#g)">
+  <path d="M398 548C398 530 626 530 626 548L618 640C578 660 446 660 406 640Z" fill="url(#cap)"/>
+  <path d="M512 430L742 516L512 602L282 516Z" fill="url(#cap)"/>
+</g>
+<path d="M512 516L700 548L706 640" fill="none" stroke="#FFD60A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M694 632l12 66 14-66z" fill="#FFD60A"/><circle cx="512" cy="516" r="16" fill="#FFD60A"/>
+<g fill="none" stroke="#3D5644" stroke-width="18" stroke-linecap="round">
+  <path d="M396 770q32 30 64 0"/><path d="M552 770q32 30 64 0"/>
+</g>
+<g fill="#9CB9A2" opacity=".45"><ellipse cx="380" cy="818" rx="30" ry="16"/><ellipse cx="634" cy="818" rx="30" ry="16"/></g>'''
+    return tile("url(#bg)", defs, body)
+
+
 @variant("partial-pal", "Partial Pal", "Character", "orchid",
          "A sticker-style mascot whose silhouette is the ∂ sign: a round head with a curled quiff.")
 def _():
